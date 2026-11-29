@@ -1,39 +1,47 @@
 (() => {
   const root = document.documentElement;
   const toggle = document.querySelector("#theme-toggle");
-
   if (!toggle) return;
 
-  const icon = toggle.querySelector("[data-theme-icon]");
-  const label = toggle.querySelector("[data-theme-label]");
+  const storageKey = "portfolio-theme";
   const themeColor = document.querySelector('meta[name="theme-color"]');
 
-  const applyTheme = (theme) => {
+  function applyTheme(theme) {
     const isDark = theme === "dark";
     root.dataset.theme = isDark ? "dark" : "light";
     toggle.setAttribute("aria-pressed", String(isDark));
-    toggle.setAttribute(
-      "aria-label",
-      isDark ? "Switch to light mode" : "Switch to dark mode"
-    );
-    icon.textContent = isDark ? "☀" : "☾";
-    label.textContent = isDark ? "Light mode" : "Dark mode";
+    themeColor?.setAttribute("content", isDark ? "#111a14" : "#f3f6ef");
+  }
 
-    if (themeColor) {
-      themeColor.setAttribute("content", isDark ? "#111a14" : "#f3f6ef");
+  function syncTheme() {
+    let theme = root.dataset.theme;
+    try {
+      theme = localStorage.getItem(storageKey);
+    } catch {
+      // Keep the current page's theme when storage is unavailable.
     }
-  };
-
-  applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
+    applyTheme(theme);
+  }
 
   toggle.addEventListener("click", () => {
     const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
     applyTheme(nextTheme);
 
     try {
-      localStorage.setItem("portfolio-theme", nextTheme);
+      localStorage.setItem(storageKey, nextTheme);
     } catch {
-      /* The toggle still works for the current page if storage is unavailable. */
+      // The switch still works on this page.
     }
   });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === storageKey || event.key === null) syncTheme();
+  });
+
+  // A page restored by Back or Forward may still have an older theme in its DOM.
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) syncTheme();
+  });
+
+  syncTheme();
 })();
