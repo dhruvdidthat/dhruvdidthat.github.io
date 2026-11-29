@@ -14,9 +14,9 @@ A lightweight, responsive personal portfolio for **Dhruv Kumar**, Data Scientist
 The portfolio is intentionally built as a small static website rather than a framework-based application.
 
 - **Responsive layouts:** adapts to phone, tablet, and desktop viewports using CSS Grid, Flexbox, and media queries.
-- **Lightweight homepage:** plain HTML and CSS; no JavaScript is required to render or navigate the main portfolio.
+- **Lightweight homepage:** semantic HTML and CSS with a tiny first-party script for the persistent light/dark theme toggle; no framework or third-party runtime is loaded.
 - **Optimized portrait images:** responsive WebP sources are selected with `srcset` and `sizes`, so browsers can choose an appropriately sized image.
-- **Accessible foundations:** semantic page structure, a skip-to-content link, descriptive image text, labelled form fields, and visible keyboard-focus styles.
+- **Accessible foundations:** semantic page structure, a skip-to-content link, descriptive image text, labelled form fields, visible keyboard-focus styles, and an accessible theme toggle.
 - **Dedicated contact page:** includes direct contact links and a message form with submission feedback.
 - **GitHub Pages friendly:** no package installation, compilation, bundling, or build step is required.
 
@@ -37,12 +37,12 @@ The portfolio is intentionally built as a small static website rather than a fra
 
 - **HTML5** for content and semantic structure
 - **CSS3** for responsive layout, typography, and visual design
-- **Vanilla JavaScript** for asynchronous contact-form submission and user feedback
+- **Vanilla JavaScript** for the persistent light/dark theme toggle and asynchronous contact-form submission
 - **WebP and PNG** for optimized portrait imagery and the site icon
 - **GitHub Pages** for static hosting
 - **Formspree** as the contact form endpoint
 
-The homepage does not load a JavaScript bundle or third-party runtime. The contact page loads the small script at `js/portfolio-contact.js`; the form contacts Formspree only when a visitor submits it. The browser-side script displays success or error feedback, but actual email delivery depends on the Formspree endpoint and its configuration.
+The homepage loads only the small first-party theme-toggle script; it does not load a framework bundle or third-party runtime. The selected theme is saved in local storage and restored on later visits. The contact page also loads `js/portfolio-contact.js`; the form contacts Formspree only when a visitor submits it. The browser-side script displays success or error feedback, but actual email delivery depends on the Formspree endpoint and its configuration.
 
 ## Repository structure
 
@@ -55,6 +55,7 @@ The homepage does not load a JavaScript bundle or third-party runtime. The conta
 ├── css/
 │   └── portfolio.css           # Shared responsive styles
 ├── js/
+│   ├── theme-toggle.js         # Persistent light/dark theme control
 │   └── portfolio-contact.js    # Contact form submission behaviour
 ├── assets/
 │   ├── img/
