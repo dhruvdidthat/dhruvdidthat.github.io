@@ -4,11 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f6ef">
+  <script>
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        /* Storage may be unavailable; the site defaults to light mode. */
+      }
+    </script>
   <meta name="description" content="Dhruv Kumar is a Data Scientist II at S&amp;P Global and an AI researcher working across NLP, computer vision, and multimodal machine learning.">
   <title>Dhruv Kumar | Data Scientist &amp; AI Researcher</title>
   <link rel="canonical" href="https://dhruvdidthat.github.io/">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="css/portfolio.css">
+  <script src="js/theme-toggle.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -21,6 +32,13 @@
           <li><a href="#projects">Projects</a></li>
           <li><a href="#publications">Research</a></li>
           <li><a href="contact-dhruv.html">Contact</a></li>
+        <li>
+            <button class="theme-toggle" id="theme-toggle" type="button"
+              aria-label="Switch to dark mode" aria-pressed="false">
+              <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">☾</span>
+              <span data-theme-label>Dark mode</span>
+            </button>
+          </li>
         </ul>
       </nav>
     </div>
