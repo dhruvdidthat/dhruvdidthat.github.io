@@ -8,6 +8,8 @@
   --pine: #123c2b;
   --link: #205d43;
   --lime: #daf784;
+  --on-lime: #17271f;
+  --error: #9a271f;
   --focus: #256c50;
   --status: #32815a;
   --accent: #317458;
@@ -147,7 +149,7 @@ h1, h2 {
 .button-primary:hover { background: var(--link); }
 .button-outline { color: var(--ink); border-color: var(--outline); }
 .button-outline:hover { background: var(--hover); }
-.button-accent { color: var(--ink); background: var(--lime); }
+.button-accent { color: var(--on-lime); background: var(--lime); }
 .button-accent:hover { background: var(--accent-hover); }
 .button:disabled { opacity: .65; cursor: wait; }
 .portrait {
@@ -301,7 +303,7 @@ h1, h2 {
 .form-actions { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
 .form-hint { font-size: .9rem; color: var(--muted); }
 .form-status:empty { margin: 0; }
-.form-status[data-error] { color: #9a271f; }
+.form-status[data-error] { color: var(--error); }
 
 @media (max-width: 47.5rem) {
   .hero, .contact-grid { grid-template-columns: minmax(0, 1fr); }
@@ -332,6 +334,7 @@ h1, h2 {
   --pine: #244a34;
   --link: #b3dc91;
   --lime: #d9f4a3;
+  --error: #ffada3;
   --focus: #c8ed91;
   --status: #a5d37e;
   --accent: #a9d78a;
@@ -361,6 +364,12 @@ h1, h2 {
   cursor: pointer;
 }
 .theme-toggle:hover { background: var(--hover); }
+.theme-toggle[aria-pressed="true"] {
+  border-color: var(--lime);
+  color: var(--on-lime);
+  background: var(--lime);
+}
+.theme-toggle[aria-pressed="true"]:hover { background: var(--accent-hover); }
 .theme-toggle-icon { font-size: 1.15rem; line-height: 1; }
 
 :root[data-theme="dark"] .project-featured {
